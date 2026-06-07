@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Study Tracker — AI & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F5F3EF; --surface: #FFFFFF; --surface2: #EDEAE5;
+    --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.14);
+    --text: #1A1916; --muted: rgba(26,25,22,0.5); --hint: rgba(26,25,22,0.35);
+    --accent: #5B4EE8; --accent2: #7B6EF6; --accent-bg: rgba(91,78,232,0.08);
+    --green: #1A9E62; --green-bg: rgba(26,158,98,0.08);
+    --amber: #C47D0A; --amber-bg: rgba(196,125,10,0.08);
+    --coral: #C04D32; --coral-bg: rgba(192,77,50,0.08);
+    --pink: #B84D86; --pink-bg: rgba(184,77,134,0.08);
+    --font-d: 'Syne', sans-serif; --font-b: 'DM Sans', sans-serif; --font-m: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-b); font-size: 14px; line-height: 1.6; min-height: 100vh; }
+  .shell { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(245,243,239,0.93); backdrop-filter: blur(12px); z-index: 100; }
+  .hi { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .lm { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--font-m); font-size: 13px; font-weight: 500; color: #fff; }
+  .lt { font-family: var(--font-d); font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+  .ls { font-size: 11px; color: var(--muted); font-family: var(--font-m); }
+  .hstats { display: flex; gap: 20px; }
+  .hs { text-align: right; }
+  .hsv { font-family: var(--font-d); font-size: 18px; font-weight: 700; color: var(--accent2); }
+  .hsl { font-size: 10px; color: var(--hint); text-transform: uppercase; letter-spacing: .06em; }
+  .hero { padding: 48px 0 28px; }
+  .hlabel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-m); font-size: 11px; color: var(--accent2); border: 1px solid rgba(123,110,246,0.3); border-radius: 20px; padding: 4px 12px; margin-bottom: 20px; }
+  .hlabel::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); display:block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 { font-family: var(--font-d); font-size: clamp(30px,5vw,50px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 12px; }
+  h1 .ac { color: var(--accent2); }
+  .hdesc { font-size: 15px; color: var(--muted); max-width: 460px; line-height: 1.65; }
+  .op { margin: 28px 0; }
+  .oph { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .opt { font-family: var(--font-d); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .opp { font-family: var(--font-d); font-size: 28px; font-weight: 800; }
+  .track { height: 6px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+  .tfill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.6s cubic-bezier(.16,1,.3,1); }
+  .wmarks { display: flex; justify-content: space-between; margin-top: 8px; }
+  .wm { font-family: var(--font-m); font-size: 10px; color: var(--hint); }
+  .sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 10px; margin: 28px 0; }
+  .sc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .sv { font-family: var(--font-d); font-size: 22px; font-weight: 800; }
+  .sl { font-size: 11px; color: var(--hint); margin-top: 2px; }
+  .sh { display: flex; align-items: center; gap: 12px; margin: 36px 0 18px; }
+  .sh h2 { font-family: var(--font-d); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
+  .sh::after { content:''; flex:1; height:1px; background:var(--border); }
+  .topics { display: flex; flex-direction: column; gap: 10px; }
+  .tc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.2s; }
+  .tc:hover { border-color: var(--border2); }
+  .tc.act { border-color: rgba(123,110,246,0.3); }
+  .thead { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 18px 20px; cursor: pointer; user-select: none; }
+  .tnum { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--font-d); font-size: 16px; font-weight: 800; flex-shrink: 0; }
+  .n1{background:rgba(123,110,246,0.15);color:var(--accent2);}
+  .n2{background:rgba(61,214,140,0.12);color:var(--green);}
+  .n3{background:rgba(245,166,35,0.12);color:var(--amber);}
+  .n4{background:rgba(240,106,80,0.12);color:var(--coral);}
+  .n5{background:rgba(224,111,168,0.12);color:var(--pink);}
+  .tinfo { min-width: 0; }
+  .tname { font-family: var(--font-d); font-size: 15px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 2px; }
+  .tmeta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .otag { font-size: 10px; background: var(--surface2); color: var(--hint); padding: 2px 8px; border-radius: 20px; border: 1px solid var(--border); }
+  .tr { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .tpct { font-family: var(--font-m); font-size: 13px; font-weight: 500; color: var(--accent2); }
+  .mb { width: 80px; height: 4px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+  .mf { height: 100%; border-radius: 99px; transition: width 0.4s; }
+  .mf1{background:var(--accent);} .mf2{background:var(--green);} .mf3{background:var(--amber);} .mf4{background:var(--coral);} .mf5{background:var(--pink);}
+  .chev { color: var(--hint); transition: transform 0.25s; margin-left: 6px; flex-shrink: 0; }
+  .chev.open { transform: rotate(180deg); }
+  .tbody { display: none; border-top: 1px solid var(--border); }
+  .tbody.open { display: block; }
+  .wg { padding: 14px 20px; display: flex; flex-direction: column; gap: 3px; }
+  .wr { display: grid; grid-template-columns: 64px 1fr 30px; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; cursor: default; transition: background 0.15s; }
+  .wr:hover { background: var(--surface2); }
+  .wr.done .wf { text-decoration: line-through; color: var(--muted); }
+  .wlbl { font-family: var(--font-m); font-size: 11px; color: var(--hint); }
+  .wf { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .ws { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .cb { width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid var(--border2); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; color: transparent; }
+  .cb:hover { border-color: var(--accent); }
+  .cb.ck { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mr { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--surface2); border-radius: 10px; margin: 8px 0 4px; }
+  .mbt { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+  .mb1{background:var(--accent-bg);color:var(--accent2);}
+  .mb2{background:var(--green-bg);color:var(--green);}
+  .mb3{background:var(--amber-bg);color:var(--amber);}
+  .mb4{background:var(--coral-bg);color:var(--coral);}
+  .mb5{background:var(--pink-bg);color:var(--pink);}
+  .mtxt { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.5; }
+  .ns { padding: 0 20px 14px; }
+  .nl { font-size: 11px; color: var(--hint); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .ni { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-family: var(--font-b); font-size: 13px; resize: vertical; min-height: 60px; outline: none; transition: border-color 0.2s; line-height: 1.5; }
+  .ni:focus { border-color: rgba(123,110,246,0.4); }
+  .ni::placeholder { color: var(--hint); }
+  .rs { padding: 0 20px 20px; }
+  .rl { font-size: 11px; color: var(--hint); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .rlist { display: flex; flex-direction: column; gap: 6px; }
+  .ri { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--surface2); border-radius: 8px; text-decoration: none; color: var(--text); border: 1px solid transparent; transition: border-color 0.15s; font-size: 13px; }
+  .ri:hover { border-color: var(--border2); }
+  .rt { font-size: 10px; padding: 2px 7px; border-radius: 20px; flex-shrink: 0; font-family: var(--font-m); }
+  .rttb{background:rgba(245,166,35,0.12);color:var(--amber);}
+  .rtvc{background:rgba(123,110,246,0.12);color:var(--accent2);}
+  .rtic{background:rgba(61,214,140,0.1);color:var(--green);}
+  .rttc{background:rgba(240,106,80,0.1);color:var(--coral);}
+  .rtrf{background:var(--surface);color:var(--muted);border:1px solid var(--border);}
+  .rfree { font-size: 10px; color: var(--green); background: var(--green-bg); padding: 2px 6px; border-radius: 20px; flex-shrink: 0; }
+  .rname { flex: 1; }
+  .rtime { font-size: 11px; color: var(--hint); font-family: var(--font-m); flex-shrink: 0; }
+  footer { border-top: 1px solid var(--border); padding: 22px 0; margin-top: 48px; }
+  .fi { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .fn { font-size: 12px; color: var(--hint); font-family: var(--font-m); }
+  .rb { font-size: 12px; color: var(--hint); background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-family: var(--font-b); transition: all 0.2s; }
+  .rb:hover { color: var(--coral); border-color: var(--coral); }
+  .cp { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 9999; animation: fall 1.2s ease-in forwards; }
+  @keyframes fall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+  .fa { animation: fadein 0.4s ease both; }
+  @keyframes fadein { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  @media(max-width:600px){.hstats{display:none}.thead{grid-template-columns:40px 1fr auto;gap:10px;padding:14px 16px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell hi">
+    <div class="logo">
+      <div class="lm">Py</div>
+      <div><div class="lt">Study Tracker</div><div class="ls">AI & Data Science</div></div>
+    </div>
+    <div class="hstats">
+      <div class="hs"><div class="hsv" id="hw">0</div><div class="hsl">weeks done</div></div>
+      <div class="hs"><div class="hsv" id="hp">0%</div><div class="hsl">complete</div></div>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero fa">
+    <div class="hlabel">Python · AI Agents · Data Science</div>
+    <h1>Your coding<br><span class="ac">study plan.</span></h1>
+    <p class="hdesc">25 weeks. 10 hours a week. Track every week, hit every milestone, build something real.</p>
+  </section>
+  <div class="op fa">
+    <div class="oph"><div class="opt">Overall progress</div><div class="opp" id="opp">0%</div></div>
+    <div class="track"><div class="tfill" id="tf" style="width:0%"></div></div>
+    <div class="wmarks"><span class="wm">Wk 1</span><span class="wm">Wk 5</span><span class="wm">Wk 10</span><span class="wm">Wk 15</span><span class="wm">Wk 20</span><span class="wm">Wk 25</span></div>
+  </div>
+  <div class="sg fa">
+    <div class="sc"><div class="sv" id="sd">0</div><div class="sl">weeks completed</div></div>
+    <div class="sc"><div class="sv" id="sl">25</div><div class="sl">weeks remaining</div></div>
+    <div class="sc"><div class="sv" id="sh">0</div><div class="sl">hours invested</div></div>
+    <div class="sc"><div class="sv" id="sm">0/5</div><div class="sl">milestones hit</div></div>
+  </div>
+  <div class="sh"><h2>Study plan</h2></div>
+  <div class="topics" id="tc"></div>
+  <div style="margin-top:28px;" class="fa">
+    <div class="nl">General notes</div>
+    <textarea class="ni" id="gn" placeholder="Anything you want to remember — links, ideas, blockers, wins..." style="min-height:90px;" oninput="saveGN()"></textarea>
+  </div>
+</main>
+<footer>
+  <div class="shell fi">
+    <div class="fn">Progress saved automatically in your browser.</div>
+    <button class="rb" onclick="doReset()">Reset progress</button>
+  </div>
+</footer>
+<script>
+const D = {topics:[
+  {id:'t1',num:'01',name:'Coding basics',nc:'n1',fc:'mf1',mc:'mb1',time:'10 weeks · ~100 hrs',
+   weeks:[
+    {id:'w1',l:'Week 1',f:'Python setup + variables, data types, strings',s:'CS50P Lecture 0–1 · Automate Ch.1–2'},
+    {id:'w2',l:'Week 2',f:'Control flow — if/else, loops, exceptions',s:'CS50P Lecture 2–3 · LearnPython.org exercises'},
+    {id:'w3',l:'Week 3',f:'Functions — arguments, return values, scope, lambdas',s:'CS50P Lecture 4 · Automate Ch.3'},
+    {id:'w4',l:'Week 4',f:'Data structures — lists, dicts, sets, tuples',s:'CS50P Lecture 5 · Python Docs tutorial'},
+    {id:'w5',l:'Week 5',f:'File I/O, modules, pip, virtual environments',s:'CS50P Lecture 6–8 · Automate Ch.8–10'},
+    {id:'w6',l:'Week 6',f:'OOP — classes, inheritance, dunder methods',s:'CS50P Lecture 8 · Real Python OOP guide'},
+    {id:'w7',l:'Week 7',f:'Regular expressions + working with APIs (requests)',s:'Automate Ch.7 · Python for Everybody Week 3'},
+    {id:'w8',l:'Week 8',f:'NumPy & Pandas fundamentals',s:'Python for Everybody Week 4 · NumPy quickstart'},
+    {id:'w9',l:'Week 9',f:'Data wrangling — cleaning, groupby, merging DataFrames',s:'Pandas "10 minutes to pandas" + exercises'},
+    {id:'w10',l:'Week 10',f:'Revision + mini project polish + CS50P final problem set',s:'Solidify gaps before moving on'}
+   ],
+   ms:'Build a mini data analysis script — load a CSV, clean it, answer 3 questions with Pandas',
+   res:[
+    {n:'Automate the Boring Stuff with Python',t:'Textbook',tc:'rttb',free:true,time:'~30–40 hrs',url:'https://automatetheboringstuff.com'},
+    {n:'CS50P — Intro to Python (Harvard)',t:'Video',tc:'rtvc',free:true,time:'~20–30 hrs',url:'https://cs50.harvard.edu/python'},
+    {n:'LearnPython.org',t:'Interactive',tc:'rtic',free:true,time:'~10–15 hrs',url:'https://www.learnpython.org'},
+    {n:'Python for Everybody — Coursera',t:'Course',tc:'rttc',free:false,time:'~4 wks @ 5 hrs',url:'https://www.coursera.org/specializations/python'},
+    {n:'Official Python Tutorial',t:'Reference',tc:'rtrf',free:true,time:'~10–15 hrs',url:'https://docs.python.org/3/tutorial'}
+   ]},
+  {id:'t2',num:'02',name:'Software architecture',nc:'n2',fc:'mf2',mc:'mb2',time:'6 weeks · ~60 hrs',
+   weeks:[
+    {id:'w11',l:'Week 11',f:'Project structure, virtual envs, packaging, testing basics',s:'Real Python Best Practices · pytest intro'},
+    {id:'w12',l:'Week 12',f:'REST APIs — FastAPI tutorial + build your first endpoint',s:'FastAPI Official Tutorial (complete)'},
+    {id:'w13',l:'Week 13',f:'SQL fundamentals + SQLite with Python',s:'SQLBolt full course · sqlite3 stdlib docs'},
+    {id:'w14',l:'Week 14',f:'LLM APIs — call OpenAI/Anthropic, handle tools & streaming',s:'Anthropic docs · DeepLearning.AI agent course wk1'},
+    {id:'w15',l:'Week 15',f:'Agent architecture — ReAct loops, tool use, memory patterns',s:'DeepLearning.AI agent course wk2–3'},
+    {id:'w16',l:'Week 16',f:'Vector DBs (Chroma/Pinecone), RAG pipeline basics',s:'DeepLearning.AI RAG course · Chroma quickstart'}
+   ],
+   ms:'Build a working AI agent — web-search tool + memory + a FastAPI endpoint to query it',
+   res:[
+    {n:'Real Python — Best Practices',t:'Course',tc:'rttc',free:true,time:'~10–15 hrs',url:'https://realpython.com'},
+    {n:'Building AI Agents — DeepLearning.AI',t:'Video',tc:'rtvc',free:true,time:'~4–6 hrs',url:'https://www.deeplearning.ai/short-courses/'},
+    {n:'SQLBolt',t:'Interactive',tc:'rtic',free:true,time:'~5–8 hrs',url:'https://sqlbolt.com'},
+    {n:'FastAPI Official Tutorial',t:'Reference',tc:'rtrf',free:true,time:'~8–12 hrs',url:'https://fastapi.tiangolo.com/tutorial/'},
+    {n:'Grokking System Design — Educative',t:'Interactive',tc:'rtic',free:false,time:'~15–20 hrs',url:'https://www.educative.io'}
+   ]},
+  {id:'t3',num:'03',name:'Version control & GitHub',nc:'n3',fc:'mf3',mc:'mb3',time:'2 weeks · ~20 hrs',
+   weeks:[
+    {id:'w17',l:'Week 17',f:'Git fundamentals — init, stage, commit, branch, merge, rebase',s:'Learn Git Branching (all levels) · Atlassian tutorials'},
+    {id:'w18',l:'Week 18',f:'GitHub workflows — PRs, issues, Actions CI, DVC for ML',s:'GitHub Docs · DVC quickstart · push your agent project'}
+   ],
+   ms:'Agent project on GitHub with a CI workflow that runs tests on every push',
+   res:[
+    {n:'Atlassian Git Tutorials',t:'Course',tc:'rttc',free:true,time:'~5–8 hrs',url:'https://www.atlassian.com/git/tutorials'},
+    {n:'Learn Git Branching',t:'Interactive',tc:'rtic',free:true,time:'~4–6 hrs',url:'https://learngitbranching.js.org'},
+    {n:'GitHub Docs — Get Started',t:'Reference',tc:'rtrf',free:true,time:'~3–5 hrs',url:'https://docs.github.com/en/get-started'},
+    {n:'Version Control with Git — Udacity',t:'Video',tc:'rtvc',free:true,time:'~4–6 hrs',url:'https://www.udacity.com/course/version-control-with-git--ud123'},
+    {n:'DVC — Data Version Control',t:'Reference',tc:'rtrf',free:true,time:'~3–4 hrs',url:'https://dvc.org/doc/start'}
+   ]},
+  {id:'t4',num:'04',name:'Privacy & security',nc:'n4',fc:'mf4',mc:'mb4',time:'4 weeks · ~40 hrs',
+   weeks:[
+    {id:'w19',l:'Week 19',f:'Auth fundamentals — API keys, OAuth 2.0, JWTs',s:'Auth0 Docs get-started · PortSwigger Auth labs'},
+    {id:'w20',l:'Week 20',f:'OWASP Top 10 — injection, XSS, CSRF, broken access control',s:'OWASP Top 10 · PortSwigger Web Security Academy labs'},
+    {id:'w21',l:'Week 21',f:'Secure deployment — env vars, secrets management, HTTPS',s:'Google Cybersecurity cert (modules 4–5) · .env best practices'},
+    {id:'w22',l:'Week 22',f:'Responsible AI — data privacy, bias, prompt injection risks',s:'Google Responsible AI Practices · add auth to your agent API'}
+   ],
+   ms:'Agent API secured with JWT auth, deployed with HTTPS, secrets in env vars — share-ready',
+   res:[
+    {n:'OWASP Top 10',t:'Reference',tc:'rtrf',free:true,time:'~4–6 hrs',url:'https://owasp.org/www-project-top-ten/'},
+    {n:'Google Cybersecurity Certificate — Coursera',t:'Video',tc:'rtvc',free:false,time:'Audit free',url:'https://www.coursera.org'},
+    {n:'Auth0 Docs — Get Started',t:'Reference',tc:'rtrf',free:true,time:'~4–6 hrs',url:'https://auth0.com/docs/get-started'},
+    {n:'Responsible AI Practices — Google',t:'Course',tc:'rttc',free:true,time:'~3–5 hrs',url:'https://ai.google/responsibility/responsible-ai-practices/'},
+    {n:'Web Security Academy — PortSwigger',t:'Interactive',tc:'rtic',free:true,time:'~8–12 hrs',url:'https://portswigger.net/web-security'}
+   ]},
+  {id:'t5',num:'05',name:'Microservices & containerization',nc:'n5',fc:'mf5',mc:'mb5',time:'3 weeks · ~30 hrs',opt:true,
+   weeks:[
+    {id:'w23',l:'Week 23',f:'Docker essentials — images, containers, Dockerfile, Compose',s:'Docker Get Started · TechWorld with Nana full course'},
+    {id:'w24',l:'Week 24',f:'Containerise your agent — multi-service Compose, volumes, networking',s:'Docker Mastery sections 4–7 · container security basics'},
+    {id:'w25',l:'Week 25',f:'CI/CD — GitHub Actions deploy pipeline, production deployment',s:'GitHub Actions Docs · deploy agent to Railway/Render/Fly.io'}
+   ],
+   ms:'Agent runs in Docker, deploys automatically on every push to main — production-ready',
+   res:[
+    {n:'Docker Official Get Started',t:'Reference',tc:'rtrf',free:true,time:'~4–6 hrs',url:'https://docs.docker.com/get-started/'},
+    {n:'Docker Mastery — Udemy',t:'Video',tc:'rtvc',free:false,time:'~12–16 hrs',url:'https://www.udemy.com/course/docker-mastery/'},
+    {n:'TechWorld with Nana — Docker Full Course',t:'Video',tc:'rtvc',free:true,time:'~3 hrs',url:'https://www.youtube.com/watch?v=3c-iBn73dDE'},
+    {n:'GitHub Actions Docs',t:'Reference',tc:'rtrf',free:true,time:'~4–6 hrs',url:'https://docs.github.com/en/actions'},
+    {n:'IBM DevOps Specialization — Coursera',t:'Course',tc:'rttc',free:false,time:'~5 wks @ 5 hrs',url:'https://www.coursera.org'}
+   ]}
+]};
+
+const TW=25;
+function gs(){try{return JSON.parse(localStorage.getItem('pst')||'{}')}catch{return{}}}
+function ss(s){localStorage.setItem('pst',JSON.stringify(s))}
+
+function toggleW(id){
+  const s=gs(); s.w=s.w||{}; s.w[id]=!s.w[id]; ss(s); render();
+  if(s.w[id]) confetti();
+}
+function saveN(tid,v){const s=gs();s.n=s.n||{};s.n[tid]=v;ss(s);}
+function saveGN(){const s=gs();s.gn=document.getElementById('gn').value;ss(s);}
+function toggleT(tid){
+  const s=gs();s.o=s.o||{};s.o[tid]=!s.o[tid];ss(s);
+  const b=document.getElementById('b-'+tid),ch=document.getElementById('ch-'+tid),c=document.getElementById('c-'+tid);
+  b.classList.toggle('open',!!s.o[tid]);ch.classList.toggle('open',!!s.o[tid]);c.classList.toggle('act',!!s.o[tid]);
+}
+
+function render(){
+  const s=gs(),w=s.w||{},n=s.n||{},o=s.o||{};
+  let done=0,ms=0;
+  D.topics.forEach(t=>{if(t.weeks.every(x=>w[x.id]))ms++;t.weeks.forEach(x=>{if(w[x.id])done++;});});
+  const pct=Math.round(done/TW*100);
+  document.getElementById('opp').textContent=pct+'%';
+  document.getElementById('tf').style.width=pct+'%';
+  document.getElementById('hw').textContent=done;
+  document.getElementById('hp').textContent=pct+'%';
+  document.getElementById('sd').textContent=done;
+  document.getElementById('sl').textContent=TW-done;
+  document.getElementById('sh').textContent=done*10;
+  document.getElementById('sm').textContent=ms+'/5';
+
+  const cont=document.getElementById('tc');
+  cont.innerHTML='';
+  D.topics.forEach(t=>{
+    const td=t.weeks.filter(x=>w[x.id]).length,tt=t.weeks.length,tp=Math.round(td/tt*100),isO=!!o[t.id];
+    const card=document.createElement('div');
+    card.className='tc fa'+(isO?' act':'');card.id='c-'+t.id;
+    card.innerHTML=`
+      <div class="thead" onclick="toggleT('${t.id}')">
+        <div class="tnum ${t.nc}">${t.num}</div>
+        <div class="tinfo">
+          <div class="tname">${t.name}</div>
+          <div class="tmeta"><span>${t.time}</span>${t.opt?'<span class="otag">optional</span>':''}${td>0?`<span style="color:var(--green);font-size:11px;">${td}/${tt} weeks done</span>`:''}</div>
+        </div>
+        <div class="tr">
+          <div class="tpct">${tp}%</div>
+          <div class="mb"><div class="mf ${t.fc}" style="width:${tp}%"></div></div>
+          <svg id="ch-${t.id}" class="chev ${isO?'open':''}" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="tbody ${isO?'open':''}" id="b-${t.id}">
+        <div class="wg">
+          ${t.weeks.map(x=>`
+            <div class="wr ${w[x.id]?'done':''}">
+              <div class="wlbl">${x.l}</div>
+              <div><div class="wf">${x.f}</div><div class="ws">${x.s}</div></div>
+              <button class="cb ${w[x.id]?'ck':''}" onclick="toggleW('${x.id}')" title="${w[x.id]?'Mark incomplete':'Mark complete'}">
+                ${w[x.id]?'<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}
+              </button>
+            </div>`).join('')}
+          <div class="mr"><span class="mbt ${t.mc}">Milestone</span><span class="mtxt">${t.ms}</span></div>
+        </div>
+        <div class="ns">
+          <div class="nl">Topic notes</div>
+          <textarea class="ni" placeholder="Notes, links, ideas for this topic..." oninput="saveN('${t.id}',this.value)">${n[t.id]||''}</textarea>
+        </div>
+        <div class="rs">
+          <div class="rl">Resources</div>
+          <div class="rlist">${t.res.map(r=>`
+            <a class="ri" href="${r.url}" target="_blank" rel="noopener">
+              <span class="rt ${r.tc}">${r.t}</span>
+              <span class="rname">${r.n}</span>
+              ${r.free?'<span class="rfree">Free</span>':''}
+              <span class="rtime">${r.time}</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="color:var(--hint);flex-shrink:0"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    cont.appendChild(card);
+  });
+  const gnEl=document.getElementById('gn');
+  if(gnEl&&s.gn!==undefined)gnEl.value=s.gn;
+}
+
+function confetti(){
+  const cols=['#7B6EF6','#3DD68C','#F5A623','#F06A50','#E06FA8','#A99DF8'];
+  for(let i=0;i<20;i++){
+    const el=document.createElement('div');
+    el.className='cp';
+    el.style.cssText=`left:${20+Math.random()*60}%;top:-10px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*0.4}s;animation-duration:${0.9+Math.random()*0.6}s;width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+    document.body.appendChild(el);
+    el.addEventListener('animationend',()=>el.remove());
+  }
+}
+function doReset(){if(confirm('Reset all progress? This cannot be undone.')){localStorage.removeItem('pst');render();}}
+render();
+</script>
+</body>
+</html>
